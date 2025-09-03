@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   <meta charset="UTF-8">
+   <title>Gestión de Jugadores</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <!-- Boxicons -->
+   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+
+   <h1 class="text-2xl font-bold mb-4">Gestión de Jugadores</h1>
+
+   <!-- Formulario -->
+   <div class="bg-white shadow-md rounded-2xl p-4 w-full max-w-2xl mb-6">
+
+      <!-- Campos de carga -->
+      <div id="formAgregar" class="grid grid-cols-[55%_auto_auto] gap-2 mb-2">
+         <input id="nombre" type="text" placeholder="Nombre" class="flex-1 border p-2 rounded-lg">
+         <select id="tipo" class="border p-2 rounded-lg">
+            <option value="jugador">Jugador</option>
+            <option value="arquero">Arquero</option>
+         </select>
+         <button id="agregarBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 rounded-lg">
+            Agregar
+         </button>
+      </div>
+
+      <!-- Mensaje de error -->
+      <p id="errorMsg" class="text-red-500 text-sm h-5 font-semibold"></p>
+
+      <!-- Botones principales -->
+      <div class="flex gap-2 mt-2 justify-center">
+         <button id="crearEquiposBtn" disabled
+           class="bg-green-500 hover:bg-green-600 text-white px-10 py-2 rounded-lg disabled:opacity-50">
+            Crear Equipos
+         </button>
+          <button id="remezclarBtn" class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">
+            Volver a mezclar
+         </button>
+         <button id="limpiarBtn" class="bg-red-500 hover:bg-red-600 text-white px-10 py-2 rounded-lg">
+            Nueva Lista
+         </button>
+      </div>
+   </div>
+
+   <!-- Lista de jugadores -->
+   <div id="listaContainer" class="w-full max-w-2xl hidden">
+      <h2 class="text-2xl font-semibold mb-2 text-center">Lista de jugadores</h2>
+      <div id="listaGrid" class="grid grid-cols-1 gap-2"></div>
+   </div>
+
+   <!-- Equipos generados -->
+   <div id="equipos" class="w-full max-w-2xl mt-6 hidden">
+      <h2 class="text-2xl text-center font-semibold mb-2">Equipos Generados</h2>
+      <div class="grid grid-cols-2 gap-4">
+         <div>
+            <h3 class="font-bold mb-2 text-center text-xl">Equipo 1</h3>
+            <ul id="equipo1" class="bg-white rounded-2xl shadow-md p-4 space-y-2"></ul>
+         </div>
+         <div>
+            <h3 class="font-bold mb-2 text-center text-xl">Equipo 2</h3>
+            <ul id="equipo2" class="bg-white rounded-2xl shadow-md p-4 space-y-2"></ul>
+         </div>
+      </div>
+   </div>
+   <script src="/app.js"></script>
+</body>
+
+</html>
